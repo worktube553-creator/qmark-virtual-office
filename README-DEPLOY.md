@@ -5,6 +5,18 @@
 
 ---
 
+## أسرع طريق: انشر النسخة الحالية دلوقتي
+- `firebase deploy` من جذر المشروع بينشر **الاستضافة (مجلد `public/`) + قواعد Firestore** بس.
+- بلوك `functions` وبلوك `storage` متشالين من `firebase.json` عن قصد، عشان النشر ينجح على الخطة الحالية:
+  Cloud Functions محتاجة خطة Blaze، وStorage لازم يتفعّل من الكونسول الأول. ملفاتهم (`functions/` و`storage.rules`) موجودة في الريبو زي ما هي.
+- لما تفعّل Blaze وتفعّل Storage، رجّع البلوكين في `firebase.json`:
+  `"functions": { "source": "functions", "runtime": "nodejs20" }` و`"storage": { "rules": "storage.rules" }`
+  وبعدها `cd functions && npm install` ثم `firebase deploy`.
+- التطبيق دلوقتي بيشتغل محلي (localStorage) لأن `public/js/firebase-config.js` فيه `enabled: false`.
+- مكتبة Three.js موجودة في `public/vendor/three.min.js` (نفس النسخة اللي النسخة القديمة شغالة بيها).
+
+---
+
 ## 0) قبل ما تبدأ
 - Node.js نسخة 20 أو أحدث.
 - حساب Google.
