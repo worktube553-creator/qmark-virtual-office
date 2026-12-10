@@ -1,5 +1,12 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+serviceAccount*.json
+*-firebase-adminsdk-*.json
 .firebase/
-firebase-debug.log
-firestore-debug.log
+*.log
+*.zip
 .DS_Store
 Thumbs.db
