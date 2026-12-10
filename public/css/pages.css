@@ -1,0 +1,58 @@
+/* css/pages.css — أنماط خاصة بالشاشات: شجرة الإدارة، مفاتيح AI، مسودة المساعد، شاشة الدخول */
+
+/* v2: شجرة الإدارة + خطوات التفكير + جداول بسيطة */
+.tree{padding:4px 0}
+.tree-node{border:1px solid var(--line);border-radius:10px;padding:7px 11px;margin:6px 0;background:rgba(255,255,255,.03)}
+.tree-node strong{display:block;font-size:13px}
+.tree-node span{font-size:11.5px;color:var(--muted)}
+.tree-node.owner{border-color:rgba(184,138,46,.6);background:rgba(184,138,46,.10)}
+.tree-node.director{border-color:rgba(224,185,95,.5);margin-inline-start:18px}
+.tree-branch{margin-inline-start:36px;border-inline-start:1px dashed rgba(255,255,255,.15);padding-inline-start:10px}
+.tree-node.mgr{border-color:rgba(47,143,127,.5)}
+.tree-node.member{margin-inline-start:16px;opacity:.92}
+.think{display:flex;flex-direction:column;gap:7px}
+.think-step{display:flex;gap:9px;font-size:13px;line-height:1.55;align-items:flex-start}
+.think-n{flex:0 0 auto;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:rgba(184,138,46,.18);color:var(--gold-soft);font-size:11.5px;border:1px solid rgba(184,138,46,.45)}
+table.plain{width:100%;border-collapse:collapse;font-size:12.5px}
+table.plain th{background:rgba(20,82,75,.55);color:#fff;font-weight:700;padding:7px 8px;text-align:right;border:1px solid rgba(255,255,255,.10);font-size:12px}
+table.plain td{padding:6px 8px;border:1px solid rgba(255,255,255,.08);vertical-align:top}
+table.plain tbody tr:nth-child(even){background:rgba(255,255,255,.03)}
+@media (max-width:760px){ table.plain{font-size:11.5px} table.plain th,table.plain td{padding:5px 6px} .tree-branch{margin-inline-start:14px} }
+
+/* v3: مفاتيح الذكاء الاصطناعي + مسودة المساعد */
+.ai-warn{border:1px solid rgba(168,84,62,.55);background:rgba(168,84,62,.14);color:#f2c9bd;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.65;margin:8px 0}
+.ai-note{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:10px;padding:7px 11px;font-size:12px;color:var(--muted);margin:8px 0}
+.ai-note.ok{border-color:rgba(47,143,127,.55);background:rgba(47,143,127,.12);color:#cfe9e3}
+.ai-note strong{color:#fff}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ai-err{max-width:190px;font-size:11px;color:#f0b9a8}
+.ai-box{border:1px solid rgba(184,138,46,.45);background:rgba(184,138,46,.08);border-radius:12px;padding:11px;margin-top:14px}
+.ai-box-head{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.ai-text{font-size:13px;line-height:1.75;background:rgba(0,0,0,.22);border-radius:9px;padding:9px 11px;margin-bottom:8px}
+
+@media (max-width:760px){
+  .ai-keys-table .c-model,.ai-keys-table .c-req,.ai-keys-table .c-used,.ai-keys-table .c-err,.ai-keys-table .c-quota{display:none}
+  .ai-keys-table td,.ai-keys-table th{white-space:nowrap}
+  .ai-keys-table .inline-actions{gap:4px;flex-wrap:nowrap}
+  .ai-keys-table td:last-child,.ai-keys-table th:last-child{min-width:172px}
+  .ai-keys-table td{padding:7px 6px}
+}
+
+/* v4: شاشة الدخول السحابية + شارة الوضع */
+.fb-login{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(6,18,16,.94);padding:16px}
+.fb-card{width:100%;max-width:410px;background:#0e1d1b;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.fb-brand{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.fb-q{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#14524B;color:#B88A2E;font-weight:800;font-size:19px}
+.fb-brand strong{display:block;font-size:15px}
+.fb-brand span{font-size:11.5px;color:#8fa8a3}
+.fb-card h2{font-size:17px;margin:6px 0 4px}
+.fb-sub{font-size:12px;color:#8fa8a3;line-height:1.6;margin-bottom:14px}
+.fb-card label{display:block;font-size:12.5px;margin-bottom:10px;color:#cfe0dc}
+.fb-card input{width:100%;margin-top:5px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0a1716;color:#fff;font-size:14px}
+.fb-btn{width:100%;margin-top:6px;padding:11px;border-radius:10px;border:0;background:#B88A2E;color:#10201e;font-weight:800;font-size:14px;cursor:pointer}
+.fb-links{margin-top:12px;font-size:12px;color:#8fa8a3;text-align:center}
+.fb-links a{color:#e0b95f}
+.fb-note{margin-top:12px;font-size:11.5px;color:#7d938f;line-height:1.6}
+.fb-skip{margin-top:8px;width:100%;padding:9px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,.18);color:#cfe0dc;font-size:12.5px;cursor:pointer}
+.fb-err{margin-top:10px;font-size:12px;color:#f0b9a8;min-height:16px;text-align:center}
+

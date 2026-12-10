@@ -1,4 +1,33 @@
 {
-  "indexes": [],
+  "indexes": [
+    { "collectionGroup": "tasks", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "deptId", "order": "ASCENDING" },
+      { "fieldPath": "status", "order": "ASCENDING" },
+      { "fieldPath": "due", "order": "ASCENDING" } ] },
+    { "collectionGroup": "tasks", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "ownerId", "order": "ASCENDING" },
+      { "fieldPath": "status", "order": "ASCENDING" },
+      { "fieldPath": "due", "order": "ASCENDING" } ] },
+    { "collectionGroup": "tasks", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "status", "order": "ASCENDING" },
+      { "fieldPath": "due", "order": "ASCENDING" } ] },
+    { "collectionGroup": "penalties", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "personId", "order": "ASCENDING" },
+      { "fieldPath": "at", "order": "DESCENDING" } ] },
+    { "collectionGroup": "key_pool", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "scope", "order": "ASCENDING" },
+      { "fieldPath": "enabled", "order": "ASCENDING" },
+      { "fieldPath": "requests", "order": "ASCENDING" } ] },
+    { "collectionGroup": "audit_log", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "actorUid", "order": "ASCENDING" },
+      { "fieldPath": "at", "order": "DESCENDING" } ] },
+    { "collectionGroup": "training_sessions", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "personId", "order": "ASCENDING" },
+      { "fieldPath": "done", "order": "ASCENDING" } ] },
+    { "collectionGroup": "handovers", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "taskId", "order": "ASCENDING" },
+      { "fieldPath": "at", "order": "DESCENDING" } ] }
+  ],
   "fieldOverrides": []
 }
+

@@ -1,9 +1,129 @@
 rules_version = '2';
 
+// كيو مارك — صلاحيات السيرفر (مش في الواجهة)
+// كل مستخدم لازم يكون له custom claims: { orgId, role: owner|manager|member, deptId? }
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /offices/{officeId} {
-      allow read, write: if true;
+
+    function signedIn()  { return request.auth != null; }
+    function orgId()     { return request.auth.token.orgId; }
+    function role()      { return request.auth.token.role; }
+    function deptId()    { return request.auth.token.get('deptId', ''); }
+    function inOrg(org)  { return signedIn() && orgId() == org; }
+    function isOwner(org)   { return inOrg(org) && role() == 'owner'; }
+    function isManager(org) { return inOrg(org) && role() == 'manager'; }
+    function isStaff(org)   { return inOrg(org) && (role() == 'owner' || role() == 'manager' || role() == 'member'); }
+
+    match /orgs/{org} {
+      allow read: if isStaff(org);
+      allow write: if isOwner(org);
+
+      // مستخدمو المؤسسة: الدور والصلاحيات بتتكتب من الأدمن/الدالة بس
+      match /users/{uid} {
+        allow read: if isStaff(org) && (isOwner(org) || isManager(org) || uid == request.auth.uid);
+        allow write: if isOwner(org);
+      }
+
+      match /branches/{id} {
+        allow read: if isStaff(org);
+        allow write: if isOwner(org) || isManager(org);
+      }
+
+      match /departments/{id} {
+        allow read: if isStaff(org);
+        allow write: if isOwner(org) || isManager(org);
+      }
+
+      match /members/{id} {
+        allow read: if isStaff(org);
+        allow create, update: if isOwner(org) || isManager(org);
+        allow delete: if isOwner(org);
+      }
+
+      // العضو يشوف مهامه هو بس، المدير والمالك يشوفوا الكل
+      match /tasks/{id} {
+        allow read: if isOwner(org) || isManager(org)
+                    || (isStaff(org) && resource.data.ownerId == request.auth.uid);
+        allow create: if (isOwner(org) || isManager(org))
+                      && request.resource.data.keys().hasAll(['title', 'ownerId', 'deptId', 'status', 'due']);
+        allow update: if isOwner(org) || isManager(org)
+                      || (isStaff(org) && resource.data.ownerId == request.auth.uid
+                          && request.resource.data.deptId == resource.data.deptId);
+        allow delete: if isOwner(org);
+      }
+
+      match /handovers/{id} {
+        allow read: if isStaff(org);
+        allow create: if isStaff(org) && request.resource.data.byUid == request.auth.uid;
+        allow update, delete: if isOwner(org);
+      }
+
+      match /leads/{id} {
+        allow read: if isStaff(org);
+        allow write: if isOwner(org) || isManager(org);
+      }
+
+      match /hiring_needs/{id} {
+        allow read: if isStaff(org);
+        allow write: if isOwner(org) || isManager(org);
+      }
+
+      match /vacancies/{id} {
+        allow read: if isStaff(org);
+        allow write: if isOwner(org) || isManager(org);
+      }
+
+      match /skill_matrix/{id} {
+        allow read: if isStaff(org);
+        allow write: if isOwner(org) || isManager(org);
+      }
+
+      match /training_sessions/{id} {
+        allow read: if isStaff(org);
+        allow write: if isOwner(org) || isManager(org);
+      }
+
+      // الجزاءات: المدير بيقترح، والاعتماد النهائي للمالك
+      match /penalties/{id} {
+        allow read: if isOwner(org) || isManager(org);
+        allow create: if (isOwner(org) || isManager(org))
+                      && request.resource.data.status == 'مقترح';
+        allow update: if isOwner(org)
+                      && request.resource.data.status in ['معتمد', 'مرفوض'];
+        allow delete: if isOwner(org);
+      }
+
+      match /notes/{id} {
+        allow read: if isStaff(org);
+        allow create: if isStaff(org) && request.resource.data.approvedByUid == request.auth.uid;
+        allow update, delete: if isOwner(org) || isManager(org);
+      }
+
+      // المفاتيح: الميتاداتا للمالك بس، والسر نفسه ميتقراش من المتصفح أبداً
+      match /key_pool/{id} {
+        allow read: if isOwner(org);
+        allow write: if false;
+      }
+      // وصول نظام كيو مارك: يوزر وباسورد مشفّرين — الدوال بس، مفيش قراءة ولا كتابة من المتصفح
+      match /secret_access/{docId} {
+        allow read, write: if false;
+      }
+
+      match /key_secrets/{id} {
+        allow read, write: if false;
+      }
+
+      match /audit_log/{id} {
+        allow read: if isOwner(org) || isManager(org);
+        allow create: if isStaff(org) && request.resource.data.actorUid == request.auth.uid;
+        allow update, delete: if false;
+      }
+    }
+
+    // أي حاجة تانية: ممنوع
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
+
